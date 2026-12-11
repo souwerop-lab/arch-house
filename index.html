@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tarn House — a lakeside residence by Norrby Hale</title>
+<meta name="description" content="Tarn House: a 412 m² lakeside house by Norrby Hale. Dive through the house, take the room tour, see the floor plans and book a private viewing. Demo project, fictional studio.">
+<meta property="og:title" content="Tarn House — dive through the house">
+<meta property="og:description" content="One endless dive: the lake, the garden, the hall, the living room, the terrace and the sauna on the far shore. Demo project.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://souwerop-lab.github.io/arch-house/assets/og.jpg">
+<meta property="og:url" content="https://souwerop-lab.github.io/arch-house/">
+<link rel="canonical" href="https://souwerop-lab.github.io/arch-house/">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1420">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ring.css?v=mxioceqf">
+<noscript><style>.loader,canvas#dive,.shade{display:none!important}.ui{opacity:1;transform:none}.nojs{display:block!important}</style></noscript>
+</head>
+<body>
+<canvas id="dive" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+
+<header class="nav ui">
+  <nav class="side left" aria-label="Main">
+    <a href="#house" data-panel="house">The House</a>
+    <a href="#location" data-panel="location">Location</a>
+  </nav>
+  <a class="mark" href="#top" data-jump="0">
+    <span class="mark-name">TARN HOUSE</span>
+    <span class="mark-sub">BY NORRBY HALE</span>
+  </a>
+  <nav class="side right" aria-label="Rooms and viewing">
+    <a href="#tour" data-tour>Room Tour</a>
+    <a class="nav-cta" href="#viewing" data-panel="viewing"><b>Request a viewing</b><span>Guide price €4.2m</span></a>
+  </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mmenu">Menu</button>
+</header>
+
+<main>
+  <div class="chapter ui">
+    <p class="label"><span class="hair"></span><span id="chLabel">01 · The Lake</span></p>
+    <h1 class="headline" id="headline" aria-live="polite">
+      <span class="row"><span class="line" id="l1">Arrive by</span></span>
+      <span class="row"><span class="line" id="l2">the Water</span></span>
+    </h1>
+  </div>
+
+  <div class="cards ui">
+    <button class="card next" id="nextCard" type="button">
+      <img loading="lazy" id="nextImg" src="assets/ring/b-s.webp" alt="" width="96" height="74">
+      <span class="next-txt">
+        <span class="kicker">NEXT</span>
+        <span class="next-title" id="nextTitle">Lakeside Garden</span>
+        <span class="next-line" id="nextLine">Birch, granite and grasses</span>
+      </span>
+      <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </button>
+    <div class="card fig" aria-live="off">
+      <span class="fig-num"><span id="figVal">2.0</span><small>m</small></span>
+      <span class="fig-lbl">above the lake</span>
+    </div>
+  </div>
+
+  <button class="pause ui" id="pauseBtn" type="button" aria-pressed="false" aria-label="Pause the dive"><span></span></button>
+  <div class="ruler ui" aria-hidden="true"><div class="ticks" id="ticks"></div><span class="dot" id="dot"></span></div>
+
+  <div class="hint ui" id="hint" aria-hidden="true"><span class="mouse"><span></span></span>SCROLL TO DIVE IN</div>
+  <a class="m-cta ui" href="#viewing" data-panel="viewing">Request a viewing<span>&nbsp;· guide price €4.2m</span></a>
+  <p class="demo"><b>Lakeside house · 412 m² · 4 bedrooms · Norway</b><i class="dd"> · </i><em class="dd">Guide price €4.2 million</em><i> · </i><span>Demo project, fictional company</span></p>
+</main>
+
+
+<section class="tour" id="tour" role="dialog" aria-modal="true" aria-label="Room tour" hidden>
+  <div class="t-stage" id="tStage">
+    <img class="t-media" id="tImgA" alt="">
+    <img class="t-media" id="tImgB" alt="" aria-hidden="true">
+    <video class="t-media" id="tVid" muted playsinline preload="auto" aria-hidden="true"></video>
+  </div>
+  <div class="t-shade" aria-hidden="true"></div>
+  <div class="t-ui" id="tCard">
+    <div class="t-title"><p class="label"><span class="hair"></span><span id="tKick">Room tour</span></p>
+      <h2 class="t-h" id="tName">Living room</h2><p class="t-line" id="tLine"></p></div>
+    <div class="t-cards"><div class="t-go" id="tGo"></div>
+      <div class="card fig t-area"><span class="fig-num"><span id="tArea">82</span><small>m²</small></span><span class="fig-lbl">floor area</span></div></div>
+  </div>
+  <div class="t-plan" aria-label="Ground floor plan">
+    <svg viewBox="0 0 900 470" id="tPlan">
+      <rect class="lake" x="0" y="0" width="900" height="22"/>
+      <rect class="tp" data-room="terrace" x="250" y="0" width="390" height="60"/>
+      <rect class="tp" data-room="suite" x="40" y="60" width="210" height="200"/>
+      <rect class="tp0" x="40" y="260" width="210" height="140"/>
+      <rect class="tp" data-room="living" x="250" y="60" width="390" height="240"/>
+      <rect class="tp0" x="250" y="300" width="390" height="100"/>
+      <rect class="tp" data-room="kitchen" x="640" y="60" width="220" height="340"/>
+      <text class="tl" x="145" y="246" text-anchor="middle">Suite</text><text class="tl" x="445" y="288" text-anchor="middle">Living</text><text class="tl" x="750" y="386" text-anchor="middle">Kitchen</text><text class="tl tl-s" x="620" y="56" text-anchor="end">Terrace</text>
+      <g id="tYou"><path class="cone" d="M0 0L-60 -110A125 125 0 0 1 60 -110Z"/><circle r="13" class="you"/></g>
+    </svg>
+    <span class="t-plan-cap">Ground floor · you are here</span>
+  </div>
+  <div class="t-top"><button class="t-leave" type="button" id="tLeave">← Leave the tour</button><a class="t-ask" href="#viewing" data-panel="viewing">Request a viewing</a></div>
+</section>
+
+<nav class="mmenu" id="mmenu" aria-label="Menu" hidden>
+  <a href="#house" data-panel="house">The House</a>
+  <a href="#location" data-panel="location">Location</a>
+  <a href="#tour" data-tour>Room Tour</a>
+  <a href="#photos" data-photos>Photos</a>
+  <a href="#viewing" data-panel="viewing">Request a Viewing</a>
+</nav>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<section class="panel" id="p-house" role="dialog" aria-modal="true" aria-labelledby="h-house" hidden>
+  <div class="p-hero"><img loading="lazy" src="assets/tour/hub.webp" alt="The living room of Tarn House at dusk" width="1280" height="720">
+    <div class="p-hero-t"><p class="label"><span class="hair"></span>The house</p><h2 id="h-house">Tarn House</h2></div></div>
+  <button class="p-close" type="button" aria-label="Close">×</button>
+  <div class="p-body">
+  <div class="big3"><div><b>412 m²</b><span>on two floors</span></div><div><b>4</b><span>bedrooms</span></div><div><b>6,200 m²</b><span>plot, 48 m of shore</span></div></div>
+  <p class="small3">22 m heated pool · 5.8 m living room ceiling · built 2023 · energy class A · the ground floor sits 6 m above the lake, clear of the spring flood</p>
+  <nav class="p-toc" aria-label="In this section"><button type="button" data-goto="photos">Photos</button><button type="button" data-goto="plans">Floor plans</button><button type="button" data-goto="built">Who built it</button><button type="button" data-goto="sale">The sale and costs</button></nav>
+  <p class="p-lead">The plot was an old pasture with a hay barn on the shore. We kept the barn's footprint and its line to the water, so the house is long and low. The ground floor is concrete because the meadow floods in spring; the upper floor is charred larch, like a boat house.</p>
+  <blockquote class="quote">“The best view of the house is from the far shore. That is why the sauna sits there.”<cite>Erik Hale, architect</cite></blockquote>
+
+  <h3>Light and seasons</h3>
+  <dl class="rows">
+    <div><dt>Morning</dt><dd>Sun reaches the bedrooms at 06:10 in June and at 09:30 in December.</dd></div>
+    <div><dt>Evening</dt><dd>The terrace faces north-west: sun on the water until 22:40 at midsummer.</dd></div>
+    <div><dt>Winter</dt><dd>The lake freezes from mid-December. Heat pump, underfloor heating and a 9 m² fireplace.</dd></div>
+    <div><dt>Autumn</dt><dd>The birches and larches turn gold in late September. The pool runs May to October at 28&nbsp;°C.</dd></div>
+  </dl>
+
+  <h3 id="photos">Photos</h3>
+  <p class="hint2" style="margin-top:-4px">Photos at dusk in September; the winter view is an illustration. Morning photos on request.</p>
+  <div class="g-grid"><button type="button" class="g-th" data-g="0" data-src="assets/tour/terrace.webp" data-cap="The house from the pool"><img src="assets/gallery/g01-s.webp" alt="The house from the pool" width="960" height="540" loading="lazy"></button><button type="button" class="g-th" data-g="1" data-src="assets/ring/c.webp" data-cap="Tarn House from the limestone path"><img src="assets/gallery/g02-s.webp" alt="Tarn House from the limestone path" width="480" height="360" loading="lazy"></button><button type="button" class="g-th" data-g="2" data-src="assets/tour/hub.webp" data-cap="The living room and the open glass doors"><img src="assets/gallery/g03-s.webp" alt="The living room and the open glass doors" width="480" height="360" loading="lazy"></button><button type="button" class="g-th" data-g="3" data-src="assets/ring/d.webp" data-cap="The bronze pivot door: 140 kg, it opens with one finger"><img src="assets/gallery/g04-s.webp" alt="The bronze pivot door: 140 kg, it opens with one finger" width="480" height="360" loading="lazy"></button><button type="button" class="g-th" data-g="4" data-src="assets/ring/e.webp" data-cap="The entrance hall"><img src="assets/gallery/g05-s.webp" alt="The entrance hall" width="480" height="360" loading="lazy"></button><button type="button" class="g-th" data-g="5" data-src="assets/tour/kitchen.webp" data-cap="Kitchen and dining"><img src="assets/gallery/g06-s.webp" alt="Kitchen and dining" width="480" height="360" loading="lazy"></button><button type="button" class="g-th" data-g="6" data-src="assets/ring/h.webp" data-cap="The lawn at the water"><img src="assets/gallery/g07-s.webp" alt="The lawn at the water" width="480" height="360" loading="lazy"></button><button type="button" class="g-th" data-g="7" data-src="assets/tour/suite.webp" data-cap="The primary suite"><img src="assets/gallery/g08-s.webp" alt="The primary suite" width="480" height="360" loading="lazy"></button><button type="button" class="g-th" data-g="8" data-src="assets/ring/b.webp" data-cap="The lakeside garden"><img src="assets/gallery/g09-s.webp" alt="The lakeside garden" width="480" height="360" loading="lazy"></button><button type="button" class="g-th" data-g="9" data-src="assets/ring/i.webp" data-cap="Lake Tarn and the far shore"><img src="assets/gallery/g10-s.webp" alt="Lake Tarn and the far shore" width="480" height="360" loading="lazy"></button><button type="button" class="g-th" data-g="10" data-src="assets/ring/k.webp" data-cap="The shore sauna"><img src="assets/gallery/g11-s.webp" alt="The shore sauna" width="480" height="360" loading="lazy"></button><button type="button" class="g-th" data-g="11" data-src="assets/gallery/winter.webp" data-cap="Winter, February (illustration)"><img src="assets/gallery/g12-s.webp" alt="Winter, February (illustration)" width="960" height="540" loading="lazy"></button></div>
+
+  <h3>Materials</h3>
+  <ul class="mats">
+    <li><img src="assets/gallery/mat-concrete.webp" alt="" width="120" height="120" loading="lazy"><div><b>Board-formed concrete</b><span>Poured against rough spruce boards, so the grain stays in the wall. Ground floor and hall, 340 mm thick.</span></div></li>
+    <li><img src="assets/gallery/mat-larch.webp" alt="" width="120" height="120" loading="lazy"><div><b>Charred larch</b><span>Burnt, brushed and oiled boards on the upper floor. The supplier guarantees the finish for 30 years; the oil is refreshed every 8–⁠10 years.</span></div></li>
+    <li><img src="assets/gallery/mat-oak.webp" alt="" width="120" height="120" loading="lazy"><div><b>Smoked oak</b><span>Planks 220 mm wide over underfloor heating, laid from the door towards the glass.</span></div></li>
+    <li><img src="assets/gallery/mat-stone.webp" alt="" width="120" height="120" loading="lazy"><div><b>Honed limestone</b><span>Path, terrace and bathrooms. Honed, not polished, so it stays dry underfoot after the pool.</span></div></li>
+  </ul>
+
+  <h3>Running the house</h3>
+  <dl class="rows">
+    <div><dt>Energy</dt><dd>14 kWp solar roof, 40 kWh battery, heat pump. No gas, no oil. Class A, 38 kWh/m² a year.</dd></div>
+    <div><dt>Water</dt><dd>Private well, UV treated. Drains to a certified biological plant.</dd></div>
+    <div><dt>Internet</dt><dd>Fibre to the gate, 1 Gbps, with a 5G back-up.</dd></div>
+    <div><dt>When away</dt><dd>Heating and alarm run remotely; a local caretaker (optional, about €6,400 a year) visits weekly and after storms.</dd></div>
+    <div><dt>Privacy</dt><dd>Small windows on the road side, glass only towards the lake. No neighbour in view.</dd></div>
+  </dl>
+
+  <h3 id="plans">Floor plans</h3>
+  <div class="tabs" role="tablist" aria-label="Floor">
+    <button type="button" role="tab" data-floor="ground" aria-selected="true">Ground floor</button>
+    <button type="button" role="tab" data-floor="upper" aria-selected="false">Upper floor</button>
+  </div>
+  <button type="button" class="plan-zoom" aria-label="Enlarge the floor plan">
+  <svg class="plan" data-name="Ground floor" data-floor="ground" viewBox="0 0 900 470" role="img" aria-label="Ground floor plan: primary suite, utility, living room, hall, kitchen and dining, terrace to the north">
+    <rect class="lake" x="0" y="0" width="900" height="22"/>
+    <rect class="out" x="250" y="26" width="390" height="34"/>
+    <rect class="rm hi2" x="40" y="60" width="210" height="200"/>
+    <rect class="rm" x="40" y="260" width="210" height="140"/>
+    <rect class="rm hi" x="250" y="60" width="390" height="240"/>
+    <rect class="rm" x="350" y="300" width="190" height="100"/>
+    <rect class="rm" x="250" y="300" width="100" height="100"/>
+    <rect class="rm" x="540" y="300" width="100" height="100"/>
+    <rect class="rm" x="640" y="60" width="220" height="340"/>
+    <path class="glass" d="M250 60H640"/>
+    <path class="route" d="M500 456V44"/><circle class="rdot" cx="500" cy="456" r="7"/>
+  <text class="cap" x="868" y="16" text-anchor="end">Lake, north</text><text class="cap dark" x="445" y="52" text-anchor="middle">Terrace, pool · 96 m²</text><text x="145" y="150" text-anchor="middle">Suite</text><text class="area" x="145" y="186" text-anchor="middle">52 m² · main</text><text x="145" y="322" text-anchor="middle">Utility</text><text class="area" x="145" y="358" text-anchor="middle">20 m²</text><text x="445" y="166" text-anchor="middle">Living room</text><text class="area" x="445" y="202" text-anchor="middle">82 m² · double height</text><text x="445" y="342" text-anchor="middle">Hall</text><text class="area" x="445" y="378" text-anchor="middle">28 m²</text><text class="area" x="300" y="358" text-anchor="middle">Stair</text><text class="area" x="590" y="358" text-anchor="middle">WC</text><text x="750" y="216" text-anchor="middle">Kitchen</text><text class="area" x="750" y="252" text-anchor="middle">56 m² · dining</text><text class="cap amber" x="518" y="462">Entrance</text></svg>
+  <svg class="plan" data-name="Upper floor" data-floor="upper" viewBox="0 0 900 470" role="img" aria-label="Upper floor plan: guest suite, study, bath, bedrooms 2 and 3, void over the living room" hidden>
+    <rect class="lake" x="0" y="0" width="900" height="22"/>
+    <rect class="rm" x="40" y="60" width="210" height="340"/>
+    <rect class="void" x="250" y="60" width="390" height="240"/>
+    <rect class="rm" x="250" y="300" width="190" height="100"/>
+    <rect class="rm" x="440" y="300" width="200" height="100"/>
+    <rect class="rm" x="640" y="60" width="220" height="170"/>
+    <rect class="rm" x="640" y="230" width="220" height="170"/>
+    <path class="glass" d="M40 60H860"/>
+  <text class="cap" x="868" y="16" text-anchor="end">Lake, north</text><text x="145" y="222" text-anchor="middle">Guest suite</text><text class="area" x="145" y="252" text-anchor="middle">46 m²</text><text class="area" x="445" y="186" text-anchor="middle">Open to the living room</text><text x="345" y="342" text-anchor="middle">Study</text><text class="area" x="345" y="378" text-anchor="middle">26 m²</text><text x="540" y="342" text-anchor="middle">Bath</text><text class="area" x="540" y="378" text-anchor="middle">14 m²</text><text x="750" y="140" text-anchor="middle">Bedroom 2</text><text class="area" x="750" y="170" text-anchor="middle">34 m²</text><text x="750" y="310" text-anchor="middle">Bedroom 3</text><text class="area" x="750" y="340" text-anchor="middle">34 m²</text></svg>
+  </button>
+  <p class="hint2">Tap the plan to enlarge it.</p>
+
+  <h3 id="built">Designed and built by</h3>
+  <p class="p-text">Norrby Hale Architects, founded in 2014 by Helga Norrby and Erik Hale: 23 houses built, six of them on lakes. Structure by Aasmund &amp; Lie engineers, built by Tarnvik Bygg in 19 months (both fictional). Shortlisted for a regional timber architecture prize, 2024 (example). A 10-year structural warranty passes to the buyer.</p>
+  <blockquote class="quote">“We spent the first winter checking whether the road would close. It did not, once.”<cite>Owner of a Norrby Hale lake house (example)</cite></blockquote>
+
+  <h3 id="sale">The sale</h3>
+  <dl class="rows">
+    <div><dt>Price</dt><dd>Guide price €4.2 million. The furniture package is €210,000, optional.</dd></div>
+    <div><dt>Title</dt><dd>Freehold, plot registered 2021, no mortgage.</dd></div>
+    <div><dt>Running costs</dt><dd>About €31,000 a year: property tax, insurance, snow clearing, servicing and the caretaker (€6,400 of it, optional).</dd></div>
+    <div><dt>Steps</dt><dd><span class="steps">Viewing → offer → reservation <i>5 working days</i> → completion <i>8–⁠10 weeks</i></span></dd></div>
+    <div><dt>Before you come</dt><dd>The 7-page brochure: plans, figures and costs. Download it below.</dd></div>
+    <div><dt>After a viewing</dt><dd>Survey, drawings, energy certificate, utility bills, maintenance log. We ask for photo ID and proof of funds before sending them.</dd></div>
+    <div><dt>Agents</dt><dd>Buyer's agents welcome: the full pack goes to your client within 3 working days, fee on request (example).</dd></div>
+    <div><dt>Abroad</dt><dd>Non-resident buyers are welcome; a local lawyer can act for you.</dd></div>
+  </dl>
+  <a class="p-file" href="assets/tarn-house-brochure.pdf" download>Download the brochure (PDF, 7 pages)</a>
+  <p class="p-note">Demo project: the studio, the people, the places and all figures are fictional. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+  </div>
+  <div class="p-sticky"><span><b>Guide price €4.2 million</b>Private viewings Thu–Sun</span><a class="p-cta" href="#viewing" data-panel="viewing">Request a viewing</a></div>
+</section>
+
+<section class="panel" id="p-location" role="dialog" aria-modal="true" aria-labelledby="h-location" hidden>
+  <div class="p-hero"><img loading="lazy" src="assets/ring/i.webp" alt="Lake Tarn at dusk" width="1024" height="1024" style="object-position:50% 50%">
+    <div class="p-hero-t"><p class="label"><span class="hair"></span>Location</p><h2 id="h-location">Lake Tarn, Norway</h2></div></div>
+  <button class="p-close" type="button" aria-label="Close">×</button>
+  <div class="p-body">
+  <p class="p-lead">The north shore of Lake Tarn in the Nordfjella valley, 190 km from Oslo. A private gravel road, 2.1 km from the public road, ends at the gate. The house faces the water; the entrance faces the road.</p>
+  <svg class="map" viewBox="0 0 600 340" role="img" aria-label="Map of Lake Tarn: the house on the north shore, the sauna on the south shore, the road to Valbyn in the east">
+    <rect width="600" height="340" class="m-land"/>
+    <path class="m-lake" d="M70 170C70 110 150 80 250 86C330 90 360 70 430 78C510 88 540 140 520 190C500 238 430 262 340 258C260 254 220 280 150 268C90 256 70 220 70 170Z"/>
+    <path class="m-road" d="M300 92C330 60 380 46 450 40C510 34 560 30 600 26"/>
+    <circle class="m-house" cx="300" cy="96" r="9"/><text class="m-t" x="300" y="74" text-anchor="middle">Tarn House</text>
+    <circle class="m-sauna" cx="330" cy="256" r="6"/><text class="m-t" x="330" y="286" text-anchor="middle">Shore sauna · 6 min by boat</text>
+    <text class="m-t dim" x="560" y="20" text-anchor="end">Valbyn 25 min · Oslo airport 2 h 15 →</text>
+    <text class="m-lake-t" x="300" y="175" text-anchor="middle">Lake Tarn</text>
+    <text class="m-t dim" x="22" y="326">N ↑ · schematic</text>
+  </svg>
+  <h3>Getting here</h3>
+  <dl class="rows">
+    <div><dt>By air</dt><dd>Oslo Gardermoen, 2 h 15 min by car. Owners can book a transfer from the airport.</dd></div>
+    <div><dt>By train</dt><dd>Valbyn station, 25 min by car.</dd></div>
+    <div><dt>The last mile</dt><dd>2.1 km of private road through birch forest. No through traffic.</dd></div>
+  </dl>
+  <h3>What is nearby</h3>
+  <dl class="rows">
+    <div><dt>Valbyn · 25 min</dt><dd>Grocery, pharmacy, health centre, primary school, two restaurants.</dd></div>
+    <div><dt>Tarnfjell · 20 min</dt><dd>Ski lift and 41 km of cross-country tracks, groomed from December.</dd></div>
+    <div><dt>On the lake</dt><dd>Trout and char from your own jetty. Boats up to 6 m, electric motors only.</dd></div>
+    <div><dt>Hospital · 55 min</dt><dd>Holsdal regional hospital.</dd></div>
+  </dl>
+  <h3>Privacy and winter</h3>
+  <dl class="rows">
+    <div><dt>Neighbours</dt><dd>The nearest is 600 m away, behind a birch ridge. The house cannot be seen from the public road.</dd></div>
+    <div><dt>The shore</dt><dd>5 km of shoreline shared by three owners.</dd></div>
+    <div><dt>All year</dt><dd>The road is cleared from the first snow, usually before 07:00. Empty, the house stays at 12&nbsp;°C and is checked remotely.</dd></div>
+  </dl>
+  <p class="p-note">Lake Tarn, Nordfjella, Valbyn, Tarnfjell and Holsdal are fictional (demo).</p>
+  </div>
+  <div class="p-sticky"><span><b>Come and see it</b>Two hours, Thu–Sun</span><a class="p-cta" href="#viewing" data-panel="viewing">Request a viewing</a></div>
+</section>
+
+<section class="panel" id="p-viewing" role="dialog" aria-modal="true" aria-labelledby="h-viewing" hidden>
+  <div class="p-hero short"><img loading="lazy" src="assets/tour/terrace.webp" alt="Tarn House seen from the pool at dusk" width="1600" height="900">
+    <div class="p-hero-t"><p class="label"><span class="hair"></span>Request a viewing</p><h2 id="h-viewing">Come and see it.</h2></div></div>
+  <button class="p-close" type="button" aria-label="Close">×</button>
+  <div class="p-body">
+  <p class="p-lead">Two hours on site, Thursday to Sunday: the house, the shore, the sauna by boat, and the plans, survey and costs on paper. We can collect you from Valbyn station.</p>
+  <div class="agent">
+    <img loading="lazy" src="assets/agent.webp" alt="Portrait of Erik Hale" width="96" height="96">
+    <div><b>Erik Hale</b><span>Partner and architect of the house. Sold on behalf of the owner; agents welcome.</span>
+      <span class="agent-links"><a href="tel:+4700000000">+47 000 00 000 (example)</a><a href="https://wa.me/4700000000" rel="noopener">WhatsApp</a></span></div>
+  </div>
+  <form id="viewing-form" novalidate>
+    <label class="fld"><span>Full name</span><input name="name" autocomplete="name" required maxlength="120" aria-describedby="err-name"><em class="err" id="err-name"></em></label>
+    <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="160" aria-describedby="err-email"><em class="err" id="err-email"></em></label>
+    <label class="fld"><span>Phone or WhatsApp <i>(optional)</i></span><input name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="err-phone"><em class="err" id="err-phone"></em></label>
+    <fieldset class="fld"><legend>I am</legend>
+      <div class="chips"><label><input type="radio" name="who" value="buyer" checked><span>A buyer</span></label><label><input type="radio" name="who" value="agent"><span>An agent for a buyer</span></label></div>
+    </fieldset>
+    <fieldset class="fld"><legend>Preferred day</legend><div class="chips" id="dayChips"></div></fieldset>
+    <fieldset class="fld"><legend>I would like</legend>
+      <div class="chips"><label><input type="radio" name="want" value="viewing" checked><span>A private viewing</span></label><label><input type="radio" name="want" value="plans"><span>The plans pack</span></label></div>
+    </fieldset>
+    <label class="fld"><span>Message <i>(optional)</i></span><textarea name="msg" rows="3" maxlength="1500"></textarea></label>
+    <button class="p-cta wide" type="submit">Request my viewing</button>
+    <p class="form-status" role="status"></p>
+  </form>
+  <div class="sent" id="formSent" hidden><b>Thank you.</b><p>Erik will reply within one working day to confirm the day and time. This is a demo form: nothing was sent.</p><button type="button" class="again" id="sendAgain">Send another request</button></div>
+  <p class="p-note">We use your details only to reply to this request. This is a demo form: nothing is sent or stored. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+  <p class="p-note">A viewing is free and without commitment. Want a house like this on your own plot? Write to studio@norrbyhale.example.</p>
+  <h3>Questions buyers ask</h3>
+  <div class="faq">
+    <details><summary>Can I buy from abroad?</summary><p>Yes. Non-resident purchase is allowed; a local lawyer handles the registration, usually in 8–⁠10 weeks.</p></details>
+    <details><summary>What is the road like in winter?</summary><p>2.1 km of private road, cleared from the first snow by the owners' association, usually before 07:00.</p></details>
+    <details><summary>What is in the price?</summary><p>The house, the plot with 48 m of shore, the sauna and the jetty. Furniture is optional, €210,000.</p></details>
+    <details><summary>Who looks after it when I am away?</summary><p>A local caretaker, optional, about €6,400 a year; it is included in the €31,000 running-costs estimate. Heating and the alarm run remotely.</p></details>
+    <details><summary>Can I let the house?</summary><p>Short lets up to 60 nights a year are allowed.</p></details>
+    <details><summary>Is the lake open for swimming and boats?</summary><p>For owners and guests. Boats up to 6 m with electric motors.</p></details>
+  </div>
+  <p class="p-note">Norrby Hale Architects · viewings@norrbyhale.example · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+  </div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+  <img loading="lazy" id="lbImg" alt="">
+  <div class="lb-svg" id="lbSvg" hidden></div>
+  <p id="lbCap"></p>
+  <button class="lb-b lb-prev" type="button" aria-label="Previous photo">‹</button>
+  <button class="lb-b lb-next" type="button" aria-label="Next photo">›</button>
+  <button class="lb-b lb-x" type="button" aria-label="Close">×</button>
+</div>
+
+<div class="loader" id="loader" aria-hidden="true"><span class="l-mark">TARN HOUSE</span><span class="l-bar"><span id="lBar"></span></span></div>
+<div class="nojs" hidden style="display:none"><h1>Tarn House</h1><p>A 412 m² lakeside house in Norway by Norrby Hale Architects. Guide price €4.2 million. Private viewings Thursday to Sunday.</p><p>Viewings: viewings@norrbyhale.example · +47 000 00 000 (example)</p><p><a href="assets/tarn-house-brochure.pdf">Download the brochure (PDF)</a></p><p>The dive and the room tour need JavaScript. Demo project, fictional company.</p></div>
+<script src="assets/ring.js?v=mxioceqf"></script>
+</body>
+</html>
